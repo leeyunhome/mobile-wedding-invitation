@@ -1,0 +1,821 @@
+/* ===================================
+   Wedding Invitation - Mobile First
+   Premium Design System
+   =================================== */
+
+/* CSS Custom Properties */
+:root {
+    --color-bg: #faf8f5;
+    --color-bg-warm: #f5f0ea;
+    --color-text: #3a3a3a;
+    --color-text-light: #7a7a7a;
+    --color-accent: #c9a96e;
+    --color-accent-light: #e6d5b8;
+    --color-accent-dark: #a8854a;
+    --color-rose: #d4a5a5;
+    --color-rose-light: #f0dede;
+    --color-rose-dark: #b88a8a;
+    --color-cream: #fdf6ec;
+    --color-white: #ffffff;
+    --color-overlay: rgba(0, 0, 0, 0.35);
+
+    --font-display: 'Great Vibes', cursive;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-korean: 'Noto Serif KR', serif;
+
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 4rem;
+    --spacing-2xl: 6rem;
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 40px rgba(201, 169, 110, 0.15);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-korean);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.8;
+    max-width: 100vw;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ===================================
+   Floating Particles
+   =================================== */
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(0deg) scale(0);
+    }
+    10% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20vh) rotate(720deg) scale(0.5);
+    }
+}
+
+/* ===================================
+   Hero Section
+   =================================== */
+.hero {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('pictures/illust_3.png') center center / cover no-repeat;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.5) 100%
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-white);
+    padding: var(--spacing-md);
+}
+
+.hero-subtitle {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.name-groom,
+.name-bride {
+    font-family: var(--font-korean);
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.heart-icon {
+    font-size: 1.2rem;
+    color: var(--color-rose);
+    animation: heartbeat 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(212, 165, 165, 0.5));
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+}
+
+.hero-date {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    opacity: 0.9;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid rgba(255, 255, 255, 0.7);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+    transform: rotate(45deg);
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); opacity: 1; }
+    50% { transform: rotate(45deg) translateY(10px); opacity: 0.5; }
+}
+
+/* ===================================
+   Fade-in Animations
+   =================================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll Reveal */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================================
+   Section Divider
+   =================================== */
+.section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.divider-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent-light),
+        transparent
+    );
+}
+
+.divider-icon {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+/* Section Title */
+.section-title {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ===================================
+   Invitation Section
+   =================================== */
+.invitation {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-cream) 100%);
+}
+
+.invitation-text {
+    text-align: center;
+    max-width: 340px;
+    margin: 0 auto var(--spacing-xl);
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 2;
+    color: var(--color-text);
+}
+
+.invitation-text .greeting {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+.invitation-text p {
+    margin-bottom: var(--spacing-md);
+}
+
+.parents-info {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 2.2;
+}
+
+.parents-info .parent-name {
+    color: var(--color-text-light);
+}
+
+.parents-info strong {
+    font-weight: 500;
+    color: var(--color-accent-dark);
+}
+
+/* ===================================
+   Gallery Section
+   =================================== */
+.gallery {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+    background: var(--color-cream);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 60%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:active {
+    transform: scale(0.98);
+}
+
+.gallery-item:active::after {
+    opacity: 1;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:active img {
+    transform: scale(1.05);
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: var(--spacing-md);
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: var(--radius-sm);
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+}
+
+.lightbox.active img {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 2rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    z-index: 1001;
+}
+
+/* ===================================
+   Countdown Section
+   =================================== */
+.countdown-section {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+    background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-bg-warm) 100%);
+    text-align: center;
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    letter-spacing: 2px;
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+}
+
+.countdown-unit {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-sm);
+    min-width: 68px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown-unit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent-light), var(--color-accent), var(--color-accent-light));
+}
+
+.countdown-number {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    line-height: 1.2;
+    transition: transform 0.3s ease;
+}
+
+.countdown-number.flip {
+    animation: flipNumber 0.6s ease;
+}
+
+@keyframes flipNumber {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(90deg); opacity: 0.5; }
+    100% { transform: rotateX(0deg); }
+}
+
+.countdown-text {
+    font-family: var(--font-serif);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--color-text-light);
+    margin-top: 4px;
+}
+
+.countdown-separator {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    animation: blink 1s ease-in-out infinite;
+    margin-top: -12px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.countdown-progress {
+    max-width: 300px;
+    margin: 0 auto;
+    height: 4px;
+    background: rgba(201, 169, 110, 0.15);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent-light), var(--color-accent));
+    border-radius: var(--radius-full);
+    width: 0%;
+    transition: width 1s ease;
+}
+
+/* ===================================
+   Location Section
+   =================================== */
+.location {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+    background: var(--color-bg-warm);
+    text-align: center;
+}
+
+.location-info {
+    margin-bottom: var(--spacing-lg);
+}
+
+.location-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.location-detail {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+}
+
+.location-date {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    letter-spacing: 1px;
+}
+
+.location-map {
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+}
+
+.venue-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* ===================================
+   Contact Section
+   =================================== */
+.contact {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+    background: linear-gradient(180deg, var(--color-bg-warm) 0%, var(--color-cream) 100%);
+    text-align: center;
+}
+
+.contact-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.groom-btn {
+    background: linear-gradient(135deg, #4a6fa5, #5a83b5);
+    color: var(--color-white);
+    box-shadow: 0 4px 15px rgba(74, 111, 165, 0.3);
+}
+
+.groom-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 10px rgba(74, 111, 165, 0.4);
+}
+
+.bride-btn {
+    background: linear-gradient(135deg, var(--color-rose-dark), var(--color-rose));
+    color: var(--color-white);
+    box-shadow: 0 4px 15px rgba(184, 138, 138, 0.3);
+}
+
+.bride-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 10px rgba(184, 138, 138, 0.4);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.btn-text {
+    font-family: var(--font-korean);
+}
+
+/* ===================================
+   Account Section
+   =================================== */
+.account {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+    background: var(--color-cream);
+    text-align: center;
+}
+
+.account-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.account-card {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(201, 169, 110, 0.1);
+    transition: var(--transition-smooth);
+}
+
+.account-card:active {
+    box-shadow: var(--shadow-glow);
+}
+
+.account-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #4a6fa5;
+    background: rgba(74, 111, 165, 0.08);
+    padding: 4px 16px;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-sm);
+}
+
+.account-label.bride-label {
+    color: var(--color-rose-dark);
+    background: rgba(184, 138, 138, 0.1);
+}
+
+.account-info {
+    margin-bottom: var(--spacing-sm);
+}
+
+.bank-name {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-bottom: 2px;
+}
+
+.account-number {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-text);
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.account-holder {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: var(--color-accent-dark);
+    background: rgba(201, 169, 110, 0.1);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    transition: var(--transition-smooth);
+    letter-spacing: 1px;
+}
+
+.copy-btn:active {
+    background: var(--color-accent);
+    color: var(--color-white);
+    border-color: var(--color-accent);
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+    padding: var(--spacing-xl) var(--spacing-md);
+    background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-bg-warm) 100%);
+    text-align: center;
+}
+
+.footer-names {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-date {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    letter-spacing: 3px;
+}
+
+/* ===================================
+   Toast
+   =================================== */
+.toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(58, 58, 58, 0.9);
+    color: var(--color-white);
+    padding: 12px 24px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ===================================
+   Responsive Desktop View
+   =================================== */
+@media (min-width: 768px) {
+    body {
+        max-width: 430px;
+        margin: 0 auto;
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.1);
+    }
+}
